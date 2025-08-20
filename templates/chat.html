@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOOMERANGS AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Боковая панель -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <button class="logo-icon sidebar-toggle" id="sidebarToggle">
+                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Логотип" width="72" height="72">
+                    </button>
+                    <div class="logo-text">
+                        <span class="brand-name">BOOOMERANGS</span>
+                        <span class="brand-ai">AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Новый чат -->
+                <button class="new-chat-btn" id="newChatBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Новый чат</span>
+                </button>
+
+                <!-- Поиск по истории -->
+                <div class="search-container">
+                    <input type="text" id="historySearch" placeholder="Поиск по истории..." class="search-input">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M11 11l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- История чатов -->
+                <div class="chat-history">
+                    <h3 class="history-title">История</h3>
+                    <div id="chatHistoryList" class="history-list">
+                        <!-- История будет загружена через JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="sidebar-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Сообщений</span>
+                        <span class="stat-value" id="messageCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Изображений</span>
+                        <span class="stat-value" id="imageCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Настройки -->
+            <div class="sidebar-footer">
+                <div id="statusIndicators" class="status-indicators">
+                    <!-- Индикаторы статуса будут загружены через JavaScript -->
+                </div>
+                <button class="settings-btn" id="settingsBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 1v18M1 10h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>Настройки</span>
+                </button>
+                <button id="clearChat" class="clear-button">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 2h4M2 4h12M3 4l1 10h8l1-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Очистить чат</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Основная область -->
+        <main class="main-content">
+            <!-- Шапка чата -->
+            <header class="chat-header">
+                <div class="chat-info">
+                    <h2>AI Ассистент</h2>
+                    <span class="chat-status">Онлайн</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" id="themeToggle" title="Переключить тему">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="5" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 1v2M10 17v2M18.66 10h-2M3.34 10h-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Область сообщений -->
+            <div class="messages-area" id="messages">
+                <!-- Приветственное сообщение -->
+                <div class="welcome-message">
+                    <div class="welcome-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="12" fill="url(#welcomeGradient)"/>
+                            <path d="M16 20l8 8 8-8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="welcomeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4facfe"/>
+                                    <stop offset="100%" stop-color="#00f2fe"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>Добро пожаловать в BOOOMERANGS AI!</h3>
+                    <p>Я ваш интеллектуальный ассистент с расширенными возможностями:</p>
+                    <div class="capabilities">
+                        <div class="capability">
+                            <div class="capability-icon brain">🧠</div>
+                            <div>
+                                <h4>GigaChat</h4>
+                                <p>Умные ответы на любые вопросы</p>
+                            </div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon art">🎨</div>
+                            <div>
+                                <h4>Kandinsky 3.0</h4>
+                                <p>Генерация изображений по описанию</p>
+                            </div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon search">🔍</div>
+                            <div>
+                                <h4>Умный поиск</h4>
+                                <p>Актуальная информация из интернета</p>
+                            </div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon memory">🧩</div>
+                            <div>
+                                <h4>Векторная память</h4>
+                                <p>Запоминаю наши разговоры</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="welcome-footer">Задайте любой вопрос или попросите создать изображение!</p>
+                </div>
+            </div>
+
+            <!-- Форма ввода -->
+            <footer class="chat-input-area">
+                <form id="chatForm" class="chat-form">
+                    <div class="input-container">
+                        <button type="button" class="attachment-btn" title="Прикрепить файл">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 1l9 9-9 9-9-9 9-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Напишите ваше сообщение... (Ctrl+Enter для отправки)"
+                                rows="1"
+                                required
+                            ></textarea>
+                            <div class="input-actions">
+                                <button type="button" class="emoji-btn" title="Эмодзи">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                                        <circle cx="7" cy="8" r="1" fill="currentColor"/>
+                                        <circle cx="13" cy="8" r="1" fill="currentColor"/>
+                                        <path d="M7 12s1.5 2 3 2 3-2 3-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                                <button type="submit" class="send-button">
+                                    <svg class="send-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M2 10l16-8-8 16-2-6-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

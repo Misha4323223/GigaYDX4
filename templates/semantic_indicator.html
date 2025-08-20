@@ -1,0 +1,155 @@
+<!-- Индикатор семантического анализа -->
+<div id="semanticIndicator" class="semantic-analysis-indicator" style="display: none;">
+    <div class="semantic-card">
+        <div class="semantic-header">
+            <i class="fas fa-brain"></i>
+            <span class="semantic-title">Семантический анализ</span>
+        </div>
+        <div class="semantic-content">
+            <div class="semantic-item">
+                <span class="semantic-label">Тип запроса:</span>
+                <span id="semanticType" class="semantic-value">-</span>
+            </div>
+            <div class="semantic-item">
+                <span class="semantic-label">Уверенность:</span>
+                <div class="confidence-bar">
+                    <div id="confidenceProgress" class="confidence-fill"></div>
+                    <span id="confidenceValue" class="confidence-text">0%</span>
+                </div>
+            </div>
+            <div class="semantic-item">
+                <span class="semantic-label">Стратегия:</span>
+                <span id="semanticStrategy" class="semantic-value">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.semantic-analysis-indicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 350px;
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.semantic-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+.semantic-header {
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.semantic-header i {
+    font-size: 1.2em;
+    color: #ffd700;
+}
+
+.semantic-title {
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.semantic-content {
+    padding: 16px;
+}
+
+.semantic-item {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.semantic-item:last-child {
+    margin-bottom: 0;
+}
+
+.semantic-label {
+    font-size: 0.85em;
+    opacity: 0.9;
+    min-width: 80px;
+}
+
+.semantic-value {
+    font-weight: 500;
+    font-size: 0.9em;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex: 1;
+    margin-left: 8px;
+    text-align: center;
+}
+
+.confidence-bar {
+    position: relative;
+    width: 120px;
+    height: 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #0be881);
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+}
+
+.confidence-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75em;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Темная тема для мобильных устройств */
+@media (max-width: 768px) {
+    .semantic-analysis-indicator {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .semantic-card {
+        font-size: 0.9em;
+    }
+}
+
+/* Анимация появления */
+.semantic-indicator-entering {
+    animation: semanticPulse 0.6s ease-out;
+}
+
+@keyframes semanticPulse {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+</style>

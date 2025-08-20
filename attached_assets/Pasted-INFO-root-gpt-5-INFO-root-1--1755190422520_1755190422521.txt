@@ -1,0 +1,89 @@
+INFO:root:Семантически оптимизированный поиск: информацию найди про gpt-5
+INFO:root:Этап 1: Расширение запроса
+INFO:root:Запрос расширен: 3 вариантов, 0 подзапросов, стратегия: general
+INFO:root:Этап 2: Мультисорсный поиск (стратегия: general)
+INFO:root:Поиск по 1 источникам: searxng
+DEBUG:root:SearxNG запрос к https://search.bus-hit.me: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.bus-hit.me:443
+WARNING:root:Ошибка поиска в https://search.bus-hit.me: HTTPSConnectionPool(host='search.bus-hit.me', port=443): Max retries exceeded with url: /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f189e594dd0>: Failed to resolve 'search.bus-hit.me' ([Errno -2] Name or service not known)"))
+DEBUG:root:SearxNG запрос к https://searx.be: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.be:443
+DEBUG:urllib3.connectionpool:https://searx.be:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 403 213
+WARNING:root:Ошибка поиска в https://searx.be: 403 Client Error: FORBIDDEN for url: https://searx.be/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://searx.tiekoetter.com: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.tiekoetter.com:443
+DEBUG:urllib3.connectionpool:https://searx.tiekoetter.com:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 429 17
+WARNING:root:Ошибка поиска в https://searx.tiekoetter.com: 429 Client Error: Too Many Requests for url: https://searx.tiekoetter.com/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://search.sapti.me: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.sapti.me:443
+DEBUG:urllib3.connectionpool:https://search.sapti.me:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 429 17
+WARNING:root:Ошибка поиска в https://search.sapti.me: 429 Client Error: Too Many Requests for url: https://search.sapti.me/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://searx.work: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.work:443
+DEBUG:urllib3.connectionpool:https://searx.work:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 302 2
+DEBUG:urllib3.connectionpool:Starting new HTTP connection (1): ww38.searx.work:80
+DEBUG:urllib3.connectionpool:http://ww38.searx.work:80 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 200 None
+WARNING:root:Ошибка поиска в https://searx.work: Expecting value: line 1 column 1 (char 0)
+DEBUG:root:SearxNG запрос к https://searx.prvcy.eu: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.prvcy.eu:443
+DEBUG:urllib3.connectionpool:https://searx.prvcy.eu:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 403 None
+WARNING:root:Ошибка поиска в https://searx.prvcy.eu: 403 Client Error: Forbidden for url: https://searx.prvcy.eu/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://search.masked.cloud: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.masked.cloud:443
+WARNING:root:Ошибка поиска в https://search.masked.cloud: HTTPSConnectionPool(host='search.masked.cloud', port=443): Max retries exceeded with url: /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f189e596f50>: Failed to resolve 'search.masked.cloud' ([Errno -2] Name or service not known)"))
+DEBUG:root:SearxNG запрос к https://searx.info: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.info:443
+DEBUG:urllib3.connectionpool:https://searx.info:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 302 138
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.space:443
+DEBUG:urllib3.connectionpool:https://searx.space:443 "GET /?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 200 27205
+WARNING:root:Ошибка поиска в https://searx.info: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось получить результаты поиска для: информацию найди про gpt-5
+INFO:root:SearxNG: найдено 0 результатов из 0 поисковых движков
+INFO:root:Найдено 0 результатов после обработки
+INFO:root:Этап 3: Фильтрация контента
+INFO:root:Этап 5: Агрегация контента
+INFO:root:Умный поиск завершен за 7.83с (уверенность: 0.10)
+INFO:root:Умный поиск: низкая уверенность (0.10), используем fallback
+DEBUG:root:SearxNG запрос к https://searx.tiekoetter.com: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.tiekoetter.com:443
+DEBUG:urllib3.connectionpool:https://searx.tiekoetter.com:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 429 17
+WARNING:root:Ошибка поиска в https://searx.tiekoetter.com: 429 Client Error: Too Many Requests for url: https://searx.tiekoetter.com/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://search.bus-hit.me: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.bus-hit.me:443
+WARNING:root:Ошибка поиска в https://search.bus-hit.me: HTTPSConnectionPool(host='search.bus-hit.me', port=443): Max retries exceeded with url: /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f189e589ad0>: Failed to resolve 'search.bus-hit.me' ([Errno -2] Name or service not known)"))
+DEBUG:root:SearxNG запрос к https://searx.be: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.be:443
+DEBUG:urllib3.connectionpool:https://searx.be:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 403 213
+WARNING:root:Ошибка поиска в https://searx.be: 403 Client Error: FORBIDDEN for url: https://searx.be/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://search.sapti.me: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.sapti.me:443
+DEBUG:urllib3.connectionpool:https://search.sapti.me:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 429 17
+WARNING:root:Ошибка поиска в https://search.sapti.me: 429 Client Error: Too Many Requests for url: https://search.sapti.me/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://searx.work: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.work:443
+DEBUG:urllib3.connectionpool:https://searx.work:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 302 2
+DEBUG:urllib3.connectionpool:Starting new HTTP connection (1): ww38.searx.work:80
+DEBUG:urllib3.connectionpool:http://ww38.searx.work:80 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 200 None
+WARNING:root:Ошибка поиска в https://searx.work: Expecting value: line 1 column 1 (char 0)
+DEBUG:root:SearxNG запрос к https://searx.prvcy.eu: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.prvcy.eu:443
+DEBUG:urllib3.connectionpool:https://searx.prvcy.eu:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 403 None
+WARNING:root:Ошибка поиска в https://searx.prvcy.eu: 403 Client Error: Forbidden for url: https://searx.prvcy.eu/search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1
+DEBUG:root:SearxNG запрос к https://search.masked.cloud: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): search.masked.cloud:443
+WARNING:root:Ошибка поиска в https://search.masked.cloud: HTTPSConnectionPool(host='search.masked.cloud', port=443): Max retries exceeded with url: /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f189e59dd10>: Failed to resolve 'search.masked.cloud' ([Errno -2] Name or service not known)"))
+DEBUG:root:SearxNG запрос к https://searx.info: {'q': 'информацию найди про gpt-5', 'format': 'json', 'categories': 'general', 'language': 'ru', 'pageno': 1}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.info:443
+DEBUG:urllib3.connectionpool:https://searx.info:443 "GET /search?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 302 138
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): searx.space:443
+DEBUG:urllib3.connectionpool:https://searx.space:443 "GET /?q=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E+%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8+%D0%BF%D1%80%D0%BE+gpt-5&format=json&categories=general&language=ru&pageno=1 HTTP/1.1" 200 27205
+WARNING:root:Ошибка поиска в https://searx.info: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось получить результаты поиска для: информацию найди про gpt-5
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): gigachat.devices.sberbank.ru:443
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'gigachat.devices.sberbank.ru'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+DEBUG:urllib3.connectionpool:https://gigachat.devices.sberbank.ru:443 "POST /api/v1/chat/completions HTTP/1.1" 200 958
+DEBUG:root:Анализируем сообщение для фактов: 'Найди информацию про chat gpt-5'
+DEBUG:root:Новые факты не найдены
+INFO:root:Добавлена память: mem_1755190278970 (важность: 0.722)
+INFO:root:Память обновлена с учетом адаптивного сознания: mem_1755190278970

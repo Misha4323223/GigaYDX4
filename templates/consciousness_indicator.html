@@ -1,0 +1,341 @@
+<!-- Индикатор состояния адаптивного сознания -->
+<div class="status-indicator consciousness-indicator" data-active="false">
+    <div class="indicator-header">
+        <svg class="indicator-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <!-- Иконка нейронной сети / мозга -->
+            <circle cx="8" cy="4" r="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="4" cy="10" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="12" cy="10" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M6.5 5.5L5.2 8.8M9.5 5.5L10.8 8.8M4 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="indicator-text">
+            <span class="indicator-title">Адаптивное сознание</span>
+            <span class="indicator-status" id="consciousnessStatus">Инициализация...</span>
+        </div>
+        <div class="indicator-value" id="consciousnessValue">0</div>
+    </div>
+    
+    <div class="indicator-details" id="consciousnessDetails">
+        <div class="detail-row">
+            <span class="detail-label">Режим обработки:</span>
+            <span class="detail-value" id="processingMode">standard</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Активные паттерны:</span>
+            <span class="detail-value" id="activePatterns">0</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Глубина мышления:</span>
+            <span class="detail-value" id="thinkingDepth">0%</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Инновационный потенциал:</span>
+            <span class="detail-value" id="innovationPotential">0%</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Когнитивных паттернов:</span>
+            <span class="detail-value" id="totalPatterns">5</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Адаптаций сознания:</span>
+            <span class="detail-value" id="adaptationEvents">0</span>
+        </div>
+    </div>
+    
+    <!-- Визуализация активности сознания -->
+    <div class="consciousness-visualization">
+        <div class="neural-network">
+            <!-- Узлы нейронной сети -->
+            <div class="neural-node" style="top: 20%; left: 50%;" data-node="input"></div>
+            <div class="neural-node" style="top: 50%; left: 20%;" data-node="pattern1"></div>
+            <div class="neural-node" style="top: 50%; left: 50%;" data-node="meta"></div>
+            <div class="neural-node" style="top: 50%; left: 80%;" data-node="pattern2"></div>
+            <div class="neural-node" style="top: 80%; left: 50%;" data-node="output"></div>
+            
+            <!-- Связи между узлами -->
+            <svg class="neural-connections" width="100%" height="100%">
+                <line class="connection" x1="50%" y1="20%" x2="20%" y2="50%" data-connection="input-pattern1"></line>
+                <line class="connection" x1="50%" y1="20%" x2="50%" y2="50%" data-connection="input-meta"></line>
+                <line class="connection" x1="50%" y1="20%" x2="80%" y2="50%" data-connection="input-pattern2"></line>
+                <line class="connection" x1="20%" y1="50%" x2="50%" y2="80%" data-connection="pattern1-output"></line>
+                <line class="connection" x1="50%" y1="50%" x2="50%" y2="80%" data-connection="meta-output"></line>
+                <line class="connection" x1="80%" y1="50%" x2="50%" y2="80%" data-connection="pattern2-output"></line>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Стили для индикатора адаптивного сознания */
+.consciousness-indicator {
+    border-left: 3px solid var(--consciousness-color, #9b59b6);
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(142, 68, 173, 0.05));
+}
+
+.consciousness-indicator[data-active="true"] {
+    border-left-color: var(--consciousness-active-color, #8e44ad);
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(142, 68, 173, 0.1));
+}
+
+.consciousness-indicator[data-active="true"] .indicator-icon {
+    color: var(--consciousness-active-color, #8e44ad);
+    animation: consciousnessThinking 2s ease-in-out infinite;
+}
+
+.consciousness-indicator .indicator-value {
+    background: linear-gradient(135deg, var(--consciousness-color, #9b59b6), var(--consciousness-active-color, #8e44ad));
+    color: white;
+    font-weight: 600;
+}
+
+/* Стили для визуализации сознания */
+.consciousness-visualization {
+    margin-top: 15px;
+    height: 120px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.05), rgba(142, 68, 173, 0.02));
+}
+
+.neural-network {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.neural-node {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--consciousness-color, #9b59b6);
+    border: 2px solid rgba(155, 89, 182, 0.3);
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.neural-node[data-active="true"] {
+    background: var(--consciousness-active-color, #8e44ad);
+    border-color: rgba(142, 68, 173, 0.6);
+    box-shadow: 0 0 15px rgba(142, 68, 173, 0.4);
+    animation: neuralPulse 1.5s ease-in-out infinite;
+}
+
+.neural-connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.connection {
+    stroke: rgba(155, 89, 182, 0.3);
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+.connection[data-active="true"] {
+    stroke: rgba(142, 68, 173, 0.8);
+    stroke-width: 3;
+    animation: neuralFlow 2s ease-in-out infinite;
+}
+
+/* Режимы обработки */
+.consciousness-indicator[data-mode="deep_creative"] {
+    border-left-color: #e74c3c;
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.15), rgba(231, 76, 60, 0.05));
+}
+
+.consciousness-indicator[data-mode="analytical"] {
+    border-left-color: #3498db;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.15), rgba(52, 152, 219, 0.05));
+}
+
+.consciousness-indicator[data-mode="creative"] {
+    border-left-color: #f39c12;
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.15), rgba(243, 156, 18, 0.05));
+}
+
+.consciousness-indicator[data-mode="consultative"] {
+    border-left-color: #27ae60;
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.15), rgba(39, 174, 96, 0.05));
+}
+
+/* Анимации */
+@keyframes consciousnessThinking {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    25% { transform: scale(1.1) rotate(90deg); opacity: 0.8; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 0.6; }
+    75% { transform: scale(1.1) rotate(270deg); opacity: 0.8; }
+}
+
+@keyframes neuralPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.7; }
+}
+
+@keyframes neuralFlow {
+    0% { stroke-dasharray: 0, 100; stroke-dashoffset: 0; }
+    50% { stroke-dasharray: 50, 100; stroke-dashoffset: -25; }
+    100% { stroke-dasharray: 0, 100; stroke-dashoffset: -50; }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .consciousness-visualization {
+        height: 80px;
+    }
+    
+    .neural-node {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .connection {
+        stroke-width: 1.5;
+    }
+    
+    .connection[data-active="true"] {
+        stroke-width: 2;
+    }
+}
+</style>
+
+<script>
+// JavaScript для управления индикатором сознания
+class ConsciousnessIndicator {
+    constructor() {
+        this.indicator = document.querySelector('.consciousness-indicator');
+        this.statusElement = document.getElementById('consciousnessStatus');
+        this.valueElement = document.getElementById('consciousnessValue');
+        this.modeElement = document.getElementById('processingMode');
+        this.patternsElement = document.getElementById('activePatterns');
+        this.depthElement = document.getElementById('thinkingDepth');
+        this.innovationElement = document.getElementById('innovationPotential');
+        this.totalPatternsElement = document.getElementById('totalPatterns');
+        this.adaptationElement = document.getElementById('adaptationEvents');
+        
+        this.neuralNodes = document.querySelectorAll('.neural-node');
+        this.connections = document.querySelectorAll('.connection');
+        
+        this.isActive = false;
+        this.currentMode = 'standard';
+    }
+    
+    updateStatus(data) {
+        if (!data) return;
+        
+        // Обновляем основные показатели
+        this.statusElement.textContent = data.status || 'Активно';
+        this.valueElement.textContent = data.activations || 0;
+        this.modeElement.textContent = this.getModeDisplayName(data.mode || 'standard');
+        this.patternsElement.textContent = data.activePatterns || 0;
+        this.depthElement.textContent = Math.round((data.thinkingDepth || 0) * 100) + '%';
+        this.innovationElement.textContent = Math.round((data.innovationPotential || 0) * 100) + '%';
+        this.totalPatternsElement.textContent = data.totalPatterns || 5;
+        this.adaptationElement.textContent = data.adaptationEvents || 0;
+        
+        // Обновляем режим и состояние
+        this.setMode(data.mode || 'standard');
+        this.setActive(data.active || false);
+        
+        // Обновляем визуализацию
+        this.updateVisualization(data);
+    }
+    
+    setActive(active) {
+        this.isActive = active;
+        this.indicator.setAttribute('data-active', active.toString());
+        
+        if (active) {
+            this.startThinkingAnimation();
+        } else {
+            this.stopThinkingAnimation();
+        }
+    }
+    
+    setMode(mode) {
+        this.currentMode = mode;
+        this.indicator.setAttribute('data-mode', mode);
+    }
+    
+    getModeDisplayName(mode) {
+        const modeNames = {
+            'deep_creative': 'Глубокое творчество',
+            'analytical': 'Аналитический',
+            'creative': 'Творческий',
+            'consultative': 'Консультативный',
+            'direct_execution': 'Прямое исполнение',
+            'standard': 'Стандартный'
+        };
+        return modeNames[mode] || mode;
+    }
+    
+    updateVisualization(data) {
+        // Активируем узлы в зависимости от активных паттернов
+        const activePatternCount = data.activePatterns || 0;
+        
+        this.neuralNodes.forEach((node, index) => {
+            const shouldBeActive = index < activePatternCount || (data.active && Math.random() > 0.3);
+            node.setAttribute('data-active', shouldBeActive.toString());
+        });
+        
+        // Активируем связи
+        this.connections.forEach((connection, index) => {
+            const shouldBeActive = data.active && Math.random() > 0.5;
+            connection.setAttribute('data-active', shouldBeActive.toString());
+        });
+    }
+    
+    startThinkingAnimation() {
+        // Запускаем анимацию мышления
+        this.animationInterval = setInterval(() => {
+            this.updateVisualization({ active: true, activePatterns: 3 });
+        }, 2000);
+    }
+    
+    stopThinkingAnimation() {
+        if (this.animationInterval) {
+            clearInterval(this.animationInterval);
+            this.animationInterval = null;
+        }
+        
+        // Останавливаем все анимации
+        this.neuralNodes.forEach(node => node.setAttribute('data-active', 'false'));
+        this.connections.forEach(connection => connection.setAttribute('data-active', 'false'));
+    }
+    
+    // Симуляция активности для демонстрации
+    simulateActivity() {
+        const modes = ['standard', 'analytical', 'creative', 'deep_creative', 'consultative'];
+        const randomMode = modes[Math.floor(Math.random() * modes.length)];
+        
+        this.updateStatus({
+            status: 'Обрабатывает запрос',
+            activations: Math.floor(Math.random() * 50) + 10,
+            mode: randomMode,
+            activePatterns: Math.floor(Math.random() * 5) + 1,
+            thinkingDepth: Math.random(),
+            innovationPotential: Math.random(),
+            totalPatterns: 5 + Math.floor(Math.random() * 10),
+            adaptationEvents: Math.floor(Math.random() * 20),
+            active: true
+        });
+        
+        // Останавливаем активность через случайное время
+        setTimeout(() => {
+            this.setActive(false);
+            this.statusElement.textContent = 'Ожидание';
+        }, Math.random() * 5000 + 2000);
+    }
+}
+
+// Инициализация индикатора сознания
+const consciousnessIndicator = new ConsciousnessIndicator();
+
+// Экспорт для использования в других частях приложения
+if (typeof window !== 'undefined') {
+    window.consciousnessIndicator = consciousnessIndicator;
+}
+</script>

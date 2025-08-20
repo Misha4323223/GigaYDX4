@@ -1,0 +1,328 @@
+<!-- Индикатор умной поисковой системы -->
+<div class="smart-search-indicator" id="smartSearchIndicator" style="display: none;">
+    <div class="card border-info">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-search-plus"></i>
+                <strong>Умная поисковая система</strong>
+            </div>
+            <button class="btn btn-sm btn-outline-light" onclick="toggleSmartSearchDetails()">
+                <i class="fas fa-chevron-down" id="smartSearchToggleIcon"></i>
+            </button>
+        </div>
+        <div class="card-body p-3" id="smartSearchDetails">
+            <div class="row">
+                <!-- Статус системы -->
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <div class="search-status-circle bg-success mb-2" id="smartSearchStatus">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div class="small text-muted">Статус системы</div>
+                        <div class="fw-bold" id="smartSearchStatusText">Активна</div>
+                    </div>
+                </div>
+                
+                <!-- Статистика поиска -->
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <div class="h5 mb-1" id="totalSearches">0</div>
+                        <div class="small text-muted">Общий поиск</div>
+                        <div class="text-success small" id="successRate">0%</div>
+                    </div>
+                </div>
+                
+                <!-- Время обработки -->
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <div class="h5 mb-1" id="averageTime">0.0с</div>
+                        <div class="small text-muted">Среднее время</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Компоненты системы -->
+            <div class="mt-3">
+                <h6 class="text-muted mb-2">Активные компоненты:</h6>
+                <div class="row">
+                    <div class="col-6 col-sm-3 mb-2">
+                        <div class="component-badge bg-primary">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <small>Расширитель</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3 mb-2">
+                        <div class="component-badge bg-success">
+                            <i class="fas fa-database"></i>
+                            <small>Источники</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3 mb-2">
+                        <div class="component-badge bg-warning">
+                            <i class="fas fa-filter"></i>
+                            <small>Фильтр</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3 mb-2">
+                        <div class="component-badge bg-info">
+                            <i class="fas fa-brain"></i>
+                            <small>Движок</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Стратегии поиска -->
+            <div class="mt-3" id="searchStrategies">
+                <h6 class="text-muted mb-2">Используемые стратегии:</h6>
+                <div class="small" id="strategiesChart">
+                    <div class="strategy-bar">
+                        <span>Загружаем...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.smart-search-indicator {
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.search-status-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.component-badge {
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    color: white;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.component-badge i {
+    font-size: 1.2em;
+    margin-bottom: 2px;
+}
+
+.strategy-bar {
+    background: #f8f9fa;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.strategy-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.85em;
+}
+
+.strategy-progress {
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+.strategy-progress-bar {
+    height: 100%;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    transition: width 0.3s ease;
+}
+
+/* Анимация для активности */
+@keyframes pulse-search {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.search-active {
+    animation: pulse-search 1s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .smart-search-indicator {
+        font-size: 0.85em;
+    }
+    
+    .component-badge {
+        min-height: 40px;
+        padding: 6px;
+    }
+    
+    .component-badge i {
+        font-size: 1em;
+    }
+    
+    .search-status-circle {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Цветовые схемы для разных состояний */
+.status-active {
+    background-color: #28a745 !important;
+}
+
+.status-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.status-error {
+    background-color: #dc3545 !important;
+}
+
+.status-disabled {
+    background-color: #6c757d !important;
+}
+</style>
+
+<script>
+// Глобальная функция для переключения детальной информации
+function toggleSmartSearchDetails() {
+    const details = document.getElementById('smartSearchDetails');
+    const icon = document.getElementById('smartSearchToggleIcon');
+    
+    if (details.style.display === 'none') {
+        details.style.display = 'block';
+        icon.className = 'fas fa-chevron-up';
+    } else {
+        details.style.display = 'none';
+        icon.className = 'fas fa-chevron-down';
+    }
+}
+
+// Функция для обновления индикатора умной поисковой системы
+function updateSmartSearchIndicator() {
+    fetch('/api/smart_search/stats')
+        .then(response => response.json())
+        .then(data => {
+            const indicator = document.getElementById('smartSearchIndicator');
+            const status = document.getElementById('smartSearchStatus');
+            const statusText = document.getElementById('smartSearchStatusText');
+            const totalSearches = document.getElementById('totalSearches');
+            const successRate = document.getElementById('successRate');
+            const averageTime = document.getElementById('averageTime');
+            const strategiesChart = document.getElementById('strategiesChart');
+            
+            if (data.status === 'active') {
+                // Показываем индикатор
+                indicator.style.display = 'block';
+                
+                // Обновляем статус
+                status.className = 'search-status-circle status-active';
+                status.innerHTML = '<i class="fas fa-check text-white"></i>';
+                statusText.textContent = 'Активна';
+                
+                // Обновляем статистику
+                const stats = data.stats;
+                totalSearches.textContent = stats.total_searches || 0;
+                
+                const successPercentage = stats.total_searches > 0 ? 
+                    Math.round((stats.successful_searches / stats.total_searches) * 100) : 0;
+                successRate.textContent = `${successPercentage}%`;
+                
+                averageTime.textContent = `${(stats.average_processing_time || 0).toFixed(1)}с`;
+                
+                // Обновляем диаграмму стратегий
+                updateStrategiesChart(stats.strategies_used || {});
+                
+            } else if (data.status === 'disabled') {
+                // Показываем как отключенную
+                indicator.style.display = 'block';
+                status.className = 'search-status-circle status-disabled';
+                status.innerHTML = '<i class="fas fa-times text-white"></i>';
+                statusText.textContent = 'Отключена';
+                
+                totalSearches.textContent = '—';
+                successRate.textContent = '—';
+                averageTime.textContent = '—';
+                strategiesChart.innerHTML = '<div class="text-muted small">Система отключена</div>';
+            }
+        })
+        .catch(error => {
+            console.log('Ошибка загрузки статистики умного поиска:', error);
+            // Скрываем индикатор при ошибке
+            const indicator = document.getElementById('smartSearchIndicator');
+            indicator.style.display = 'none';
+        });
+}
+
+// Функция для обновления диаграммы стратегий
+function updateStrategiesChart(strategies) {
+    const strategiesChart = document.getElementById('strategiesChart');
+    
+    if (Object.keys(strategies).length === 0) {
+        strategiesChart.innerHTML = '<div class="text-muted small">Нет данных о стратегиях</div>';
+        return;
+    }
+    
+    const total = Object.values(strategies).reduce((sum, count) => sum + count, 0);
+    
+    let chartHTML = '';
+    const strategyNames = {
+        'quick': 'Быстрый',
+        'general': 'Общий', 
+        'technical': 'Технический',
+        'news': 'Новости',
+        'research': 'Исследование'
+    };
+    
+    for (const [strategy, count] of Object.entries(strategies)) {
+        const percentage = Math.round((count / total) * 100);
+        const name = strategyNames[strategy] || strategy;
+        
+        chartHTML += `
+            <div class="strategy-item">
+                <span>${name}</span>
+                <span>${count} (${percentage}%)</span>
+            </div>
+            <div class="strategy-progress">
+                <div class="strategy-progress-bar" style="width: ${percentage}%"></div>
+            </div>
+        `;
+    }
+    
+    strategiesChart.innerHTML = chartHTML;
+}
+
+// Функция для показа активности поиска
+function showSmartSearchActivity() {
+    const indicator = document.getElementById('smartSearchIndicator');
+    if (indicator) {
+        indicator.classList.add('search-active');
+        setTimeout(() => {
+            indicator.classList.remove('search-active');
+        }, 3000);
+    }
+}
+
+// Автоматическое обновление каждые 30 секунд
+setInterval(updateSmartSearchIndicator, 30000);
+
+// Инициализация при загрузке страницы
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateSmartSearchIndicator);
+} else {
+    updateSmartSearchIndicator();
+}
+</script>

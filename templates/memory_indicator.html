@@ -1,0 +1,292 @@
+<!-- Индикатор векторной памяти -->
+<div id="memoryIndicator" class="memory-indicator" style="display: none;">
+    <div class="memory-card">
+        <div class="memory-header">
+            <i class="fas fa-brain"></i>
+            <span class="memory-title">Память AI</span>
+            <button class="memory-toggle" onclick="toggleMemoryDetails()">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="memory-summary">
+            <div class="memory-stat">
+                <span class="stat-label">Записей:</span>
+                <span id="memoryCount" class="stat-value">0</span>
+            </div>
+            <div class="memory-stat">
+                <span class="stat-label">Контекст:</span>
+                <span id="memoryRelevance" class="stat-value">активен</span>
+            </div>
+        </div>
+        <div id="memoryDetails" class="memory-details" style="display: none;">
+            <div class="memory-preferences">
+                <h6>Ваши предпочтения:</h6>
+                <div id="communicationStyle" class="preference-item">
+                    <span class="pref-label">Стиль:</span>
+                    <span class="pref-value">-</span>
+                </div>
+                <div id="frequentTopics" class="preference-item">
+                    <span class="pref-label">Темы:</span>
+                    <span class="pref-value">-</span>
+                </div>
+            </div>
+            <div class="memory-actions">
+                <button class="btn btn-sm btn-outline-primary" onclick="refreshMemoryStats()">
+                    <i class="fas fa-sync-alt"></i> Обновить
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.memory-indicator {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 999;
+    max-width: 280px;
+    animation: slideInRight 0.4s ease-out;
+}
+
+.memory-card {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 12px 40px rgba(79, 172, 254, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+}
+
+.memory-header {
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.memory-header i {
+    font-size: 1.1em;
+    color: #ffffff;
+}
+
+.memory-title {
+    font-weight: 600;
+    font-size: 0.9em;
+    flex: 1;
+}
+
+.memory-toggle {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.memory-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.memory-summary {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.memory-stat {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75em;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.memory-details {
+    padding: 16px;
+    background: rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.memory-preferences h6 {
+    margin: 0 0 8px 0;
+    font-size: 0.8em;
+    opacity: 0.9;
+}
+
+.preference-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.8em;
+}
+
+.pref-label {
+    opacity: 0.8;
+}
+
+.pref-value {
+    font-weight: 500;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.memory-actions {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.memory-actions .btn {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 0.8em;
+}
+
+.memory-actions .btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* Анимации */
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.memory-indicator.updating {
+    animation: memoryPulse 0.6s ease-in-out;
+}
+
+@keyframes memoryPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .memory-indicator {
+        top: 70px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .memory-card {
+        font-size: 0.9em;
+    }
+}
+</style>
+
+<script>
+let memoryIndicatorVisible = false;
+
+function showMemoryIndicator() {
+    const indicator = document.getElementById('memoryIndicator');
+    if (!indicator) return;
+    
+    indicator.style.display = 'block';
+    memoryIndicatorVisible = true;
+    loadMemoryStats();
+}
+
+function hideMemoryIndicator() {
+    const indicator = document.getElementById('memoryIndicator');
+    if (!indicator) return;
+    
+    setTimeout(() => {
+        if (memoryIndicatorVisible) {
+            indicator.style.display = 'none';
+            memoryIndicatorVisible = false;
+        }
+    }, 3000);
+}
+
+function toggleMemoryDetails() {
+    const details = document.getElementById('memoryDetails');
+    const toggle = document.querySelector('.memory-toggle i');
+    
+    if (details.style.display === 'none') {
+        details.style.display = 'block';
+        toggle.classList.remove('fa-chevron-down');
+        toggle.classList.add('fa-chevron-up');
+        loadMemoryPreferences();
+    } else {
+        details.style.display = 'none';
+        toggle.classList.remove('fa-chevron-up');
+        toggle.classList.add('fa-chevron-down');
+    }
+}
+
+async function loadMemoryStats() {
+    try {
+        const response = await fetch('/api/memory/stats');
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+            document.getElementById('memoryCount').textContent = data.stats.total_memories;
+            
+            const relevance = data.stats.total_memories > 0 ? 'активен' : 'пусто';
+            document.getElementById('memoryRelevance').textContent = relevance;
+        }
+    } catch (error) {
+        console.error('Ошибка загрузки статистики памяти:', error);
+    }
+}
+
+async function loadMemoryPreferences() {
+    try {
+        const response = await fetch('/api/memory/preferences');
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+            const prefs = data.preferences;
+            
+            // Стиль общения
+            const style = prefs.communication_style || 'нейтральный';
+            document.querySelector('#communicationStyle .pref-value').textContent = style;
+            
+            // Популярные темы
+            const topics = prefs.preferred_topics?.slice(0, 2).join(', ') || 'изучаем...';
+            document.querySelector('#frequentTopics .pref-value').textContent = topics;
+        }
+    } catch (error) {
+        console.error('Ошибка загрузки предпочтений:', error);
+    }
+}
+
+function refreshMemoryStats() {
+    const indicator = document.getElementById('memoryIndicator');
+    indicator.classList.add('updating');
+    
+    loadMemoryStats();
+    if (document.getElementById('memoryDetails').style.display !== 'none') {
+        loadMemoryPreferences();
+    }
+    
+    setTimeout(() => {
+        indicator.classList.remove('updating');
+    }, 600);
+}
+
+// Показываем индикатор памяти при отправке сообщения
+function showMemoryOnMessage() {
+    showMemoryIndicator();
+    setTimeout(hideMemoryIndicator, 5000);
+}
+</script>
